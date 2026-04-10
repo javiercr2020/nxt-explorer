@@ -1,0 +1,41 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+pip-wheel-metadata/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V5
+.Trashes
+
+# Logs generated at runtime
+nxt_map_*.txt
+
+# IDE / editor
+.idea/
+*.swp
+*.swo
+*~
+
+# Xcode derived data (not source)
+xcuserdata/
+*.xccheckout
+*.xcscmblueprint
+DerivedData/

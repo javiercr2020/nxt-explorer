@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m py_compile data/logger.py nxt_controller/connection.py nxt_controller/motors.py nxt_controller/sensors.py nxt_controller/robot.py algorithms/base.py algorithms/random_explore.py algorithms/no_revisit.py algorithms/systematic.py ui/connection_panel.py ui/control_panel.py ui/map_view.py ui/log_panel.py main.py)",
+      "Bash(python3 -m py_compile ui/app.py test_without_robot.py)",
+      "Bash(python3 -m py_compile test_without_robot.py)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(python3 -m py_compile main.py test_without_robot.py data/logger.py nxt_controller/connection.py nxt_controller/motors.py nxt_controller/sensors.py nxt_controller/robot.py algorithms/base.py algorithms/random_explore.py algorithms/no_revisit.py algorithms/systematic.py ui/app.py ui/connection_panel.py ui/control_panel.py ui/map_view.py ui/log_panel.py)",
+      "Bash(plutil -lint \"/Users/jcuadriellorodriguez/Library/CloudStorage/OneDrive-Personal/Downloads/Claude Projects/Lego NXT/NXTExplorer.xcodeproj/project.pbxproj\")"
+    ]
+  }
+}

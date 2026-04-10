@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "NXT Explorer (real hardware)",
+      "runtimeExecutable": "/bin/sh",
+      "runtimeArgs": ["-c", "cd '/Users/jcuadriellorodriguez/Library/CloudStorage/OneDrive-Personal/Downloads/Claude Projects/Lego NXT' && python3 main.py"],
+      "port": 0
+    },
+    {
+      "name": "NXT Explorer (simulation)",
+      "runtimeExecutable": "/bin/sh",
+      "runtimeArgs": ["-c", "cd '/Users/jcuadriellorodriguez/Library/CloudStorage/OneDrive-Personal/Downloads/Claude Projects/Lego NXT' && python3 test_without_robot.py"],
+      "port": 0
+    }
+  ]
+}

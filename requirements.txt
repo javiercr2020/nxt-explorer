@@ -1,0 +1,13 @@
+# NXT Explorer – Python dependencies
+#
+# Install with:
+#   pip install -r requirements.txt
+#
+# macOS note: for USB mode you also need libusb:
+#   brew install libusb
+
+# NXT communication library
+nxt-python>=3.3.0
+
+# USB transport backend (used by nxt-python for USB mode)
+pyusb>=1.2.1

@@ -1,0 +1,325 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXAggregateTarget section */
+		AA000010 /* Run App */ = {
+			isa = PBXAggregateTarget;
+			buildConfigurationList = AA000011 /* Build configuration list for PBXAggregateTarget "Run App" */;
+			buildPhases = (
+				AA000020 /* ShellScript – python main.py */,
+			);
+			dependencies = (
+			);
+			name = "Run App";
+			productName = "Run App";
+		};
+		AA000030 /* Run Simulation */ = {
+			isa = PBXAggregateTarget;
+			buildConfigurationList = AA000031 /* Build configuration list for PBXAggregateTarget "Run Simulation" */;
+			buildPhases = (
+				AA000040 /* ShellScript – test_without_robot.py */,
+			);
+			dependencies = (
+			);
+			name = "Run Simulation";
+			productName = "Run Simulation";
+		};
+		AA000050 /* Install Dependencies */ = {
+			isa = PBXAggregateTarget;
+			buildConfigurationList = AA000051 /* Build configuration list for PBXAggregateTarget "Install Dependencies" */;
+			buildPhases = (
+				AA000060 /* ShellScript – pip install */,
+			);
+			dependencies = (
+			);
+			name = "Install Dependencies";
+			productName = "Install Dependencies";
+		};
+/* End PBXAggregateTarget section */
+
+/* Begin PBXGroup section */
+		AA100000 /* NXTExplorer */ = {
+			isa = PBXGroup;
+			children = (
+				AA100100 /* Entry Points */,
+				AA100200 /* nxt_controller */,
+				AA100300 /* algorithms */,
+				AA100400 /* data */,
+				AA100500 /* ui */,
+				AA100600 /* Config */,
+			);
+			name = NXTExplorer;
+			sourceTree = "<group>";
+		};
+		AA100100 /* Entry Points */ = {
+			isa = PBXGroup;
+			children = (
+				AA110001 /* main.py */,
+				AA110002 /* test_without_robot.py */,
+				AA110003 /* requirements.txt */,
+				AA110004 /* README.md */,
+			);
+			name = "Entry Points";
+			sourceTree = "<group>";
+		};
+		AA100200 /* nxt_controller */ = {
+			isa = PBXGroup;
+			children = (
+				AA120001 /* __init__.py */,
+				AA120002 /* connection.py */,
+				AA120003 /* motors.py */,
+				AA120004 /* sensors.py */,
+				AA120005 /* robot.py */,
+			);
+			name = nxt_controller;
+			sourceTree = "<group>";
+		};
+		AA100300 /* algorithms */ = {
+			isa = PBXGroup;
+			children = (
+				AA130001 /* __init__.py */,
+				AA130002 /* base.py */,
+				AA130003 /* random_explore.py */,
+				AA130004 /* no_revisit.py */,
+				AA130005 /* systematic.py */,
+			);
+			name = algorithms;
+			sourceTree = "<group>";
+		};
+		AA100400 /* data */ = {
+			isa = PBXGroup;
+			children = (
+				AA140001 /* __init__.py */,
+				AA140002 /* logger.py */,
+			);
+			name = data;
+			sourceTree = "<group>";
+		};
+		AA100500 /* ui */ = {
+			isa = PBXGroup;
+			children = (
+				AA150001 /* __init__.py */,
+				AA150002 /* app.py */,
+				AA150003 /* connection_panel.py */,
+				AA150004 /* control_panel.py */,
+				AA150005 /* map_view.py */,
+				AA150006 /* log_panel.py */,
+			);
+			name = ui;
+			sourceTree = "<group>";
+		};
+		AA100600 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				AA160001 /* launch.json */,
+			);
+			name = Config;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXFileReference section */
+		AA110001 /* main.py */                    = {isa = PBXFileReference; lastKnownFileType = text.script.python; name = "main.py";                    path = "main.py";                              sourceTree = "<group>"; };
+		AA110002 /* test_without_robot.py */      = {isa = PBXFileReference; lastKnownFileType = text.script.python; name = "test_without_robot.py";      path = "test_without_robot.py";                sourceTree = "<group>"; };
+		AA110003 /* requirements.txt */           = {isa = PBXFileReference; lastKnownFileType = text;               name = "requirements.txt";            path = "requirements.txt";                     sourceTree = "<group>"; };
+		AA110004 /* README.md */                  = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; name = "README.md";          path = "README.md";                            sourceTree = "<group>"; };
+		AA120001 /* nxt_controller/__init__.py */ = {isa = PBXFileReference; lastKnownFileType = text.script.python; name = "__init__.py";                 path = "nxt_controller/__init__.py";           sourceTree = "<group>"; };
+		AA120002 /* connection.py */              = {isa = PBXFileReference; lastKnownFileType = text.script.python; name = "connection.py";               path = "nxt_controller/connection.py";         sourceTree = "<group>"; };
+		AA120003 /* motors.py */                  = {isa = PBXFileReference; lastKnownFileType = text.script.python; name = "motors.py";                   path = "nxt_controller/motors.py";             sourceTree = "<group>"; };
+		AA120004 /* sensors.py */                 = {isa = PBXFileReference; lastKnownFileType = text.script.python; name = "sensors.py";                  path = "nxt_controller/sensors.py";            sourceTree = "<group>"; };
+		AA120005 /* robot.py */                   = {isa = PBXFileReference; lastKnownFileType = text.script.python; name = "robot.py";                    path = "nxt_controller/robot.py";              sourceTree = "<group>"; };
+		AA130001 /* algorithms/__init__.py */     = {isa = PBXFileReference; lastKnownFileType = text.script.python; name = "__init__.py";                 path = "algorithms/__init__.py";               sourceTree = "<group>"; };
+		AA130002 /* base.py */                    = {isa = PBXFileReference; lastKnownFileType = text.script.python; name = "base.py";                     path = "algorithms/base.py";                   sourceTree = "<group>"; };
+		AA130003 /* random_explore.py */          = {isa = PBXFileReference; lastKnownFileType = text.script.python; name = "random_explore.py";           path = "algorithms/random_explore.py";         sourceTree = "<group>"; };
+		AA130004 /* no_revisit.py */              = {isa = PBXFileReference; lastKnownFileType = text.script.python; name = "no_revisit.py";               path = "algorithms/no_revisit.py";             sourceTree = "<group>"; };
+		AA130005 /* systematic.py */              = {isa = PBXFileReference; lastKnownFileType = text.script.python; name = "systematic.py";               path = "algorithms/systematic.py";             sourceTree = "<group>"; };
+		AA140001 /* data/__init__.py */           = {isa = PBXFileReference; lastKnownFileType = text.script.python; name = "__init__.py";                 path = "data/__init__.py";                     sourceTree = "<group>"; };
+		AA140002 /* logger.py */                  = {isa = PBXFileReference; lastKnownFileType = text.script.python; name = "logger.py";                   path = "data/logger.py";                       sourceTree = "<group>"; };
+		AA150001 /* ui/__init__.py */             = {isa = PBXFileReference; lastKnownFileType = text.script.python; name = "__init__.py";                 path = "ui/__init__.py";                       sourceTree = "<group>"; };
+		AA150002 /* app.py */                     = {isa = PBXFileReference; lastKnownFileType = text.script.python; name = "app.py";                      path = "ui/app.py";                            sourceTree = "<group>"; };
+		AA150003 /* connection_panel.py */        = {isa = PBXFileReference; lastKnownFileType = text.script.python; name = "connection_panel.py";         path = "ui/connection_panel.py";               sourceTree = "<group>"; };
+		AA150004 /* control_panel.py */           = {isa = PBXFileReference; lastKnownFileType = text.script.python; name = "control_panel.py";            path = "ui/control_panel.py";                  sourceTree = "<group>"; };
+		AA150005 /* map_view.py */                = {isa = PBXFileReference; lastKnownFileType = text.script.python; name = "map_view.py";                 path = "ui/map_view.py";                       sourceTree = "<group>"; };
+		AA150006 /* log_panel.py */               = {isa = PBXFileReference; lastKnownFileType = text.script.python; name = "log_panel.py";                path = "ui/log_panel.py";                      sourceTree = "<group>"; };
+		AA160001 /* launch.json */                = {isa = PBXFileReference; lastKnownFileType = text.json;          name = "launch.json";                 path = ".claude/launch.json";                  sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		AA000020 /* ShellScript – python main.py */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Run NXT Explorer (real hardware)";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "cd \"${SRCROOT}\" && python3 main.py\n";
+			showEnvVarsInLog = 0;
+		};
+		AA000040 /* ShellScript – test_without_robot.py */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Run NXT Explorer (simulation)";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "cd \"${SRCROOT}\" && python3 test_without_robot.py\n";
+			showEnvVarsInLog = 0;
+		};
+		AA000060 /* ShellScript – pip install */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Install Python Dependencies";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "cd \"${SRCROOT}\" && pip3 install -r requirements.txt\n";
+			showEnvVarsInLog = 1;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		AA000012 /* Debug */   = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_NAME = "Run App";}; name = Debug; };
+		AA000013 /* Release */  = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_NAME = "Run App";}; name = Release; };
+		AA000032 /* Debug */   = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_NAME = "Run Simulation";}; name = Debug; };
+		AA000033 /* Release */  = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_NAME = "Run Simulation";}; name = Release; };
+		AA000052 /* Debug */   = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_NAME = "Install Dependencies";}; name = Debug; };
+		AA000053 /* Release */  = {isa = XCBuildConfiguration; buildSettings = {PRODUCT_NAME = "Install Dependencies";}; name = Release; };
+		AAPROJDBG /* Debug */  = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SRCROOT = "$(PROJECT_DIR)";
+			};
+			name = Debug;
+		};
+		AAPROJREL /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = YES;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SRCROOT = "$(PROJECT_DIR)";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		AA000011 /* Build configuration list for PBXAggregateTarget "Run App" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA000012 /* Debug */,
+				AA000013 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		AA000031 /* Build configuration list for PBXAggregateTarget "Run Simulation" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA000032 /* Debug */,
+				AA000033 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		AA000051 /* Build configuration list for PBXAggregateTarget "Install Dependencies" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA000052 /* Debug */,
+				AA000053 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		AAPROJCFG /* Build configuration list for PBXProject "NXTExplorer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AAPROJDBG /* Debug */,
+				AAPROJREL /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin PBXProject section */
+		AAPROJECT /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = NO;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					AA000010 = {CreatedOnToolsVersion = 15.0;};
+					AA000030 = {CreatedOnToolsVersion = 15.0;};
+					AA000050 = {CreatedOnToolsVersion = 15.0;};
+				};
+			};
+			buildConfigurationList = AAPROJCFG /* Build configuration list for PBXProject "NXTExplorer" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = AA100000 /* NXTExplorer */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				AA000010 /* Run App */,
+				AA000030 /* Run Simulation */,
+				AA000050 /* Install Dependencies */,
+			);
+		};
+/* End PBXProject section */
+
+	};
+	rootObject = AAPROJECT /* Project object */;
+}

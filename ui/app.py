@@ -14,7 +14,6 @@ Layout:
   └──────────────────────────────────────────────────────┘
 """
 
-import os
 import threading
 import tkinter as tk
 from tkinter import ttk, messagebox
@@ -227,22 +226,19 @@ class NXTExplorerApp(tk.Tk):
             self._map_view.update_map(path, obstacles, x, y, hdeg)
             self._ctrl_panel.set_status(status)
 
-            # Update log panel
+            # Update log panel from in-memory buffer (no disk I/O)
             if log_path:
-                try:
-                    if os.path.exists(log_path):
-                        with open(log_path, "r", encoding="utf-8") as f:
-                            content = f.read()
-                        if content != self._last_log_text:
-                            self._log_panel.append_lines(content, n_entries)
-                            self._last_log_text = content
-                except Exception:
-                    pass
+                content = self._robot.logger.recent_text()
+                if content != self._last_log_text:
+                    self._log_panel.set_text(content, n_entries)
+                    self._last_log_text = content
 
             if error:
-                self._handle_nxt_disconnect(error)
+                # Clear the error before handling disconnect, since
+                # _handle_nxt_disconnect sets self._robot = None.
                 with self._robot.state_lock:
                     self._robot.state.error = None
+                self._handle_nxt_disconnect(error)
 
         self.after(UI_REFRESH_MS, self._refresh_ui)
 

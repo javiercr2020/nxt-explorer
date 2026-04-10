@@ -209,20 +209,32 @@ class ControlPanel(ttk.LabelFrame):
     @property
     def wheel_diameter_cm(self) -> float:
         try:
-            return float(self._wheel_d_var.get())
+            v = float(self._wheel_d_var.get())
+            if v <= 0:
+                raise ValueError
+            return v
         except ValueError:
+            self._wheel_d_var.set("5.6")
             return 5.6
 
     @property
     def wheelbase_cm(self) -> float:
         try:
-            return float(self._wheelbase_var.get())
+            v = float(self._wheelbase_var.get())
+            if v <= 0:
+                raise ValueError
+            return v
         except ValueError:
+            self._wheelbase_var.set("12.0")
             return 12.0
 
     @property
     def obstacle_threshold_cm(self) -> int:
         try:
-            return int(self._threshold_var.get())
+            v = int(self._threshold_var.get())
+            if v <= 0:
+                raise ValueError
+            return v
         except ValueError:
+            self._threshold_var.set("10")
             return 10

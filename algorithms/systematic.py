@@ -69,9 +69,17 @@ class SystematicExplore(BaseAlgorithm):
                 state = _State.ADVANCE if not self.should_stop() else _State.DONE
 
             elif state == _State.ADVANCE:
-                # Move one strip width; whether we hit an obstacle or
-                # completed the advance, next step is always TURN_2.
-                self._move_exact(robot, STRIP_WIDTH_CM)
+                # Move one strip width to reach the next row.
+                ok = self._move_exact(robot, STRIP_WIDTH_CM)
+                if not ok and not self.should_stop():
+                    # Obstacle during advance — back up and skip this row
+                    robot.move_backward(FORWARD_POWER)
+                    time.sleep(0.3)
+                    robot.stop_motors()
+                    self._row += 1
+                    if self._row >= MAX_ROWS:
+                        state = _State.DONE
+                        continue
                 state = _State.TURN_2
 
             elif state == _State.TURN_2:

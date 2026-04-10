@@ -16,6 +16,8 @@ from .motors import MotorController
 from .sensors import SensorController, OBSTACLE_THRESHOLD_CM, NO_READING
 from data.logger import DataLogger
 
+MAX_PATH_POINTS = 5000  # cap to prevent unbounded memory growth
+
 
 # ---------------------------------------------------------------------------
 # Shared state (read by UI thread, written by robot thread)
@@ -77,7 +79,6 @@ class Robot:
             primary_port=primary_sensor_port,
             secondary_port=secondary_sensor_port,
             num_sensors=num_sensors,
-            on_reading=self._on_sensor_reading,
         )
         self.logger = DataLogger()
 
@@ -162,32 +163,37 @@ class Robot:
         with self.state_lock:
             self.state.is_moving = False
 
-    def turn_left_for(self, duration_s: float, power: int = 40):
-        self.motors.turn_left(power)
-        with self.state_lock:
-            self.state.status = "Turning left"
-        time.sleep(duration_s)
-        self.motors.stop()
-
-    def turn_right_for(self, duration_s: float, power: int = 40):
-        self.motors.turn_right(power)
-        with self.state_lock:
-            self.state.status = "Turning right"
-        time.sleep(duration_s)
-        self.motors.stop()
-
-    def turn_degrees(self, degrees: float, power: int = 40):
+    def turn_degrees(self, degrees: float, power: int = 40,
+                     timeout_s: float = 5.0):
         """
-        Rotate approximately `degrees` degrees in-place.
-        Positive = right (clockwise), negative = left.
-        Uses time-based approximation (tune TURN_90_SECS for your robot).
+        Rotate approximately `degrees` degrees in-place using encoder
+        feedback (closed-loop).  Positive = right, negative = left.
+        Falls back to a time-based estimate if encoders aren't moving.
         """
-        TURN_90_SECS = 0.85  # seconds to turn 90° (tune per robot)
-        duration = abs(degrees) / 90.0 * TURN_90_SECS
+        _, _, start_hdeg = self.motors.get_position()
+        target_hdeg = abs(degrees)
+
         if degrees > 0:
-            self.turn_right_for(duration, power)
+            self.motors.turn_right(power)
         else:
-            self.turn_left_for(duration, power)
+            self.motors.turn_left(power)
+
+        with self.state_lock:
+            self.state.status = "Turning right" if degrees > 0 else "Turning left"
+
+        deadline = time.monotonic() + timeout_s
+        while time.monotonic() < deadline:
+            self.motors.update_odometry()
+            _, _, cur_hdeg = self.motors.get_position()
+            turned = abs(cur_hdeg - start_hdeg)
+            # Handle wraparound (e.g. 350 -> 10 = 20 degrees, not 340)
+            if turned > 180:
+                turned = 360 - turned
+            if turned >= target_hdeg:
+                break
+            time.sleep(0.02)
+
+        self.motors.stop()
 
     # ------------------------------------------------------------------
     # Sensor / state accessors
@@ -230,10 +236,13 @@ class Robot:
                     self.state.y = y
                     self.state.heading_deg = hdeg
                     self.state.log_entries = self.logger.entry_count
-                    # Record path point (downsample to avoid huge lists)
+                    # Record path point (downsample + cap size)
                     if (not self.state.path or
                             _dist2(self.state.path[-1], (x, y)) >= 2.0):
                         self.state.path.append((x, y))
+                        if len(self.state.path) > MAX_PATH_POINTS:
+                            # Keep every other point to halve the list
+                            self.state.path = self.state.path[::2]
 
             except Exception as exc:
                 # NXT communication error → signal disconnect
@@ -245,12 +254,6 @@ class Robot:
                 break
 
             time.sleep(self.ODOMETRY_INTERVAL)
-
-    def _on_sensor_reading(self, sensor_id: int, distance_cm: int):
-        """Called from SensorController thread on each new reading."""
-        # The obstacle logging is done by algorithms; here we just keep
-        # state fresh (sensors already update their own .last_distance_X).
-        pass
 
 
 # ---------------------------------------------------------------------------

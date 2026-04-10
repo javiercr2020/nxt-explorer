@@ -32,8 +32,10 @@ except ImportError:
     _nxt_digital = None
     _SENSOR_PORT = {}
 
-# Seconds each sensor is active before swapping (two-sensor mode only)
-SLOT_DURATION = 1.0
+# Seconds each sensor is active before swapping (two-sensor mode only).
+# Kept short (0.5 s) so neither sensor goes stale long enough for the
+# robot to travel through the obstacle threshold at typical speeds.
+SLOT_DURATION = 0.5
 # Polling interval within a slot (seconds)
 POLL_INTERVAL = 0.1
 # Obstacle threshold (cm)

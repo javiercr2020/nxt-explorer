@@ -10,9 +10,6 @@ from tkinter import ttk, filedialog, messagebox
 from typing import Optional
 
 
-MAX_DISPLAY_LINES = 200  # keep UI responsive
-
-
 class LogPanel(ttk.LabelFrame):
     """
     Scrolling text widget showing recent log entries.
@@ -72,18 +69,15 @@ class LogPanel(ttk.LabelFrame):
         short = os.path.basename(path) if path else "—"
         self._path_var.set(f"File: {short}")
 
-    def append_lines(self, new_text: str, entry_count: int):
-        """Append new log text (only the tail) and update the count."""
+    def set_text(self, text: str, entry_count: int):
+        """Replace displayed text with the provided content and update count."""
         self._count_var.set(f"{entry_count} entries")
-        if not new_text:
+        if not text:
             return
-
-        lines = new_text.splitlines(keepends=True)
-        tail = "".join(lines[-MAX_DISPLAY_LINES:])
 
         self._text.configure(state="normal")
         self._text.delete("1.0", "end")
-        self._text.insert("end", tail)
+        self._text.insert("end", text)
         self._text.configure(state="disabled")
         self._text.see("end")
 

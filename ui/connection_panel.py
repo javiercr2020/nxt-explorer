@@ -104,7 +104,7 @@ class ConnectionPanel(ttk.LabelFrame):
 
     def set_connected(self, device_name: str = ""):
         self._connected = True
-        self._connect_btn.configure(text="Disconnect")
+        self._connect_btn.configure(text="Disconnect", state="normal")
         self._status_var.set(f"Connected: {device_name}")
         self._status_label.configure(foreground="green")
         self._name_entry.configure(state="disabled")
@@ -112,7 +112,7 @@ class ConnectionPanel(ttk.LabelFrame):
 
     def set_disconnected(self, message: str = "Not connected"):
         self._connected = False
-        self._connect_btn.configure(text="Connect")
+        self._connect_btn.configure(text="Connect", state="normal")
         self._status_var.set(message)
         self._status_label.configure(foreground="gray")
         self._name_entry.configure(state="normal")

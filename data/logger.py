@@ -2,6 +2,7 @@
 Logs robot position, path, and obstacle data to a timestamped text file.
 """
 
+import collections
 import math
 import os
 import shutil
@@ -20,11 +21,15 @@ class DataLogger:
 
     HEADER = "TIMESTAMP\tTYPE\tX_CM\tY_CM\tHEADING_DEG\tDISTANCE_CM\n"
 
+    RECENT_LINES_MAX = 200
+
     def __init__(self):
         self._lock = threading.Lock()
         self._path: str = ""
         self._file = None
         self._entry_count = 0
+        self._recent_lines: collections.deque = collections.deque(
+            maxlen=self.RECENT_LINES_MAX)
 
     # ------------------------------------------------------------------
     # Lifecycle
@@ -66,6 +71,7 @@ class DataLogger:
         with self._lock:
             if self._file:
                 self._file.write(line)
+                self._recent_lines.append(line)
                 self._entry_count += 1
                 if self._entry_count % 10 == 0:
                     self._file.flush()
@@ -100,6 +106,11 @@ class DataLogger:
         if not self._path or not os.path.exists(self._path):
             raise FileNotFoundError("Log file not found.")
         shutil.copy2(self._path, dest_path)
+
+    def recent_text(self) -> str:
+        """Return the last RECENT_LINES_MAX log lines from memory (no disk I/O)."""
+        with self._lock:
+            return "".join(self._recent_lines)
 
     def read_all(self) -> str:
         """Return current file contents as a string (for UI preview)."""

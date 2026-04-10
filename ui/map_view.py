@@ -113,7 +113,7 @@ class MapView(ttk.LabelFrame):
 
     def _world_to_canvas(self, wx: float, wy: float) -> Tuple[float, float]:
         """Convert world (cm) to canvas (px)."""
-        s = self._px_per_cm_var.get()
+        s = max(self._px_per_cm_var.get(), 0.1)
         cx = self._origin_cx + wx * s
         cy = self._origin_cy - wy * s   # Y-flip
         return cx, cy
@@ -165,7 +165,7 @@ class MapView(ttk.LabelFrame):
 
     def _draw_grid(self, cw: int, ch: int):
         c = self._canvas
-        s = self._px_per_cm_var.get()
+        s = max(self._px_per_cm_var.get(), 0.1)
         # Vertical lines
         x = self._origin_cx % (GRID_SPACING_CM * s)
         while x < cw:
